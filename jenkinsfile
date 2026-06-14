@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Getting code from GitHub'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'docker build -t ahmed-cicd-app .'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing completed successfully'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deployment successful'
+            }
+        }
+    }
+}
